@@ -1,0 +1,21 @@
+* text=auto
+
+*.cs text eol=lf
+*.meta text eol=lf
+*.unity text merge=unityyaml eol=lf
+*.prefab text merge=unityyaml eol=lf
+*.asset text merge=unityyaml eol=lf
+*.mat text merge=unityyaml eol=lf
+*.anim text merge=unityyaml eol=lf
+*.controller text merge=unityyaml eol=lf
+*.inputactions text eol=lf
+
+*.png binary
+*.jpg binary
+*.psd binary
+*.fbx binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
