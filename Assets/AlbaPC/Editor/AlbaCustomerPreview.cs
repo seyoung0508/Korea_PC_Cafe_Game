@@ -47,6 +47,7 @@ namespace AlbaPC.EditorTools
 
             Shoot(cam, seat.P(new Vector3(1.5f, 1.6f, 0.9f)), seat.P(Vector3.zero), outDir, "_warmup", 55f);   // first render initialises lighting
             // 1) a lineup of every character standing (checks the rig / materials)
+            if (System.Environment.GetEnvironmentVariable("ALBA_NO_LINEUP") == null)
             {
                 var list = new List<Customer>();
                 var origin = mgr.spawnPoint.position;
@@ -83,6 +84,11 @@ namespace AlbaPC.EditorTools
                     if (c.Phase == plan[pi].phase && inPhase >= plan[pi].after)
                     {
                         var p = plan[pi];
+                        {
+                            var tr = c.GetComponentsInChildren<Transform>();
+                            System.Func<string, string> L = n => { var b = tr.FirstOrDefault(t => t.name == n); return b ? seat.transform.InverseTransformPoint(b.position).ToString("F2") : "-"; };
+                            Debug.Log($"SHOT {p.tag} f{f} hips {L("Hips")} lleg {L("LeftLeg")} lfoot {L("LeftFoot")} head {L("Head")} lhand {L("LeftHand")}");
+                        }
                         bool pull = p.tag.StartsWith("02");
                         Shoot(cam, pull ? seat.P(new Vector3(1.3f, 1.35f, 1.9f)) : p.side ? camSide : camPos,
                               pull ? seat.P(new Vector3(0.9f, 0.9f, 0f)) : p.side ? lookSide : look, outDir, p.tag, 55f);
@@ -112,6 +118,33 @@ namespace AlbaPC.EditorTools
             Debug.Log("AlbaPC preview: done -> " + outDir);
         }
 
+        /// <summary>one portrait per character, standing in the lit hall (ALBA_SHOT_DIR)</summary>
+        public static void Portraits()
+        {
+            try
+            {
+                EditorSceneManager.OpenScene("Assets/Scenes/AlbaPC_Map.unity");
+                var mgr = Object.FindFirstObjectByType<CustomerManager>();
+                var cam = Camera.main; cam.transform.SetParent(null);
+                var player = GameObject.Find("Player"); if (player) player.SetActive(false);
+                string dir = System.Environment.GetEnvironmentVariable("ALBA_SHOT_DIR") ?? "Temp";
+                var spot = new Vector3(-13.2f, 0f, -3.0f);
+                for (int i = 0; i < mgr.characterPrefabs.Length; i++)
+                {
+                    var c = mgr.Spawn(i);
+                    c.transform.position = spot; c.transform.rotation = Quaternion.LookRotation(Vector3.forward);
+                    for (int f = 0; f < 3; f++) c.Tick(Dt);
+                    var head = c.GetComponentsInChildren<Transform>().First(t => t.name == "Head").position;
+                    var look = head + Vector3.up * 0.02f;
+                    if (i == 0) Shoot(cam, look + new Vector3(0.3f, 0.04f, 1.0f), look, dir, "_warm", 30f);
+                    Shoot(cam, look + new Vector3(0.3f, 0.04f, 1.0f), look, dir, "portrait_" + i.ToString("00") + "_" + mgr.characterPrefabs[i].name, 30f);
+                    Object.DestroyImmediate(c.gameObject);
+                }
+            }
+            catch (System.Exception e) { Debug.LogError("PORTRAIT " + e); }
+            EditorApplication.Exit(0);
+        }
+
         public static void DebugBatch()
         {
             try
@@ -136,7 +169,7 @@ namespace AlbaPC.EditorTools
                 var c = mgr.Spawn(1);
                 c.StartVisit(seat, seat.P(new Vector3(2.4f, 0f, 0.4f)), seat.P(new Vector3(1.8f, 0f, 0.2f)), null, Quaternion.identity, mgr.exitPoint.position, 6f);
                 string lastPh = null; var bb = c.GetComponentsInChildren<Transform>();
-                Transform HB(string n) => bb.First(t => t.name.EndsWith(":" + n));
+                Transform HB(string n) => bb.First(t => t.name == n || t.name.EndsWith(":" + n));
                 for (int f = 0; f < 30 * 40; f++)
                 {
                     c.Tick(Dt);
@@ -170,7 +203,7 @@ namespace AlbaPC.EditorTools
                 Shoot(cam, seat.P(new Vector3(1.6f, 1.6f, 1.2f)), seat.P(new Vector3(0.1f, 0.9f, 0f)), dir, "dbg_back", 50f);
                 Shoot(cam, seat.P(new Vector3(-1.2f, 1.3f, 0.6f)), seat.P(new Vector3(0.2f, 1.0f, 0f)), dir, "dbg_front", 50f);
                 var bones = c.GetComponentsInChildren<Transform>();
-                Transform B(string n) => bones.First(t => t.name.EndsWith(":" + n));
+                Transform B(string n) => bones.First(t => t.name == n || t.name.EndsWith(":" + n));
                 Debug.Log($"DBG root {c.transform.position} rot {c.transform.eulerAngles} seat {seat.transform.position} chair {seat.chair.position}");
                 Debug.Log($"DBG hips {B("Hips").position} head {B("Head").position} lhand {B("LeftHand").position} kb {seat.P(Seat.KeyboardHand)} rhand {B("RightHand").position} mouse {seat.P(Seat.MouseHand)}");
                 Debug.Log($"DBG lfoot {B("LeftFoot").position} lknee {B("LeftLeg").position} larm {B("LeftArm").position} lfore {B("LeftForeArm").position}");
@@ -191,6 +224,8 @@ namespace AlbaPC.EditorTools
             int w = 1280, h = 960;
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
             cam.targetTexture = rt;
+            // edit mode has no player loop: make every character re-skin with its current bones for this render
+            foreach (var smr in Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsInactive.Exclude)) smr.forceMatrixRecalculationPerRender = true;
             cam.Render();
             RenderTexture.active = rt;
             var tex = new Texture2D(w, h, TextureFormat.RGB24, false);

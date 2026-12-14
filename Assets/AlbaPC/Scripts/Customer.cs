@@ -48,11 +48,15 @@ namespace AlbaPC
 
         public bool Done { get; private set; }
 
+        public bool NoHeadset;
+
         public void Init(CustomerManager mgr, Transform model, int seed)
         {
             manager = mgr;
             rng = new System.Random(seed);
             rig = new BodyRig(transform, model);
+            // elementary-school kids play without the headset (it does not fit their heads)
+            var mn = model.name.ToLowerInvariant(); NoHeadset = mn.StartsWith("kid") || mn.Contains("child");
             walkSpeed = 1.05f + (float)rng.NextDouble() * 0.25f;
             if (rig.height < 1.45f) walkSpeed *= 0.9f;
         }
@@ -74,7 +78,7 @@ namespace AlbaPC
             s.SetChair(Seat.ChairSitting, 0f);
             PlaceSeated();
             sit = 1f; feetW = 1f; gaming = 1f;
-            hs = HS.OnHead; hsBlend = 1f;
+            if (!NoHeadset) { hs = HS.OnHead; hsBlend = 1f; }
             s.SetScreen(true, true);
             routine = SeatedThenLeave(exit, session);
         }
@@ -336,6 +340,13 @@ namespace AlbaPC
         IEnumerator PutHeadsetOn()
         {
             Phase = "headset on";
+            if (NoHeadset)
+            {
+                seat.SetScreen(true);
+                for (float t = 0; t < 0.8f; t += dt) { gaming = Smooth(t / 0.8f); yield return null; }
+                gaming = 1f;
+                yield break;
+            }
             var hset = seat.headset;
             // reach for the hook with the right hand, leaning in
             for (float t = 0; t < 1.0f; t += dt)
@@ -382,6 +393,12 @@ namespace AlbaPC
         IEnumerator TakeHeadsetOff()
         {
             Phase = "headset off";
+            if (NoHeadset)
+            {
+                for (float t = 0; t < 0.6f; t += dt) { gaming = 1f - Smooth(t / 0.6f); yield return null; }
+                seat.SetScreen(false); gaming = 0f;
+                yield break;
+            }
             for (float t = 0; t < 0.7f; t += dt)
             {
                 float k = Smooth(t / 0.7f);

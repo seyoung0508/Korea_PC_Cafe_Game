@@ -21,6 +21,20 @@ namespace AlbaPC.EditorTools
         [System.Serializable] class CList { public CChar[] characters; }
 
         // ------------------------------------------------------------------ characters
+        /// <summary>re-import the characters and hand them to the scene's CustomerManager (no map rebuild / bake)</summary>
+        public static void RefreshCharactersBatch()
+        {
+            AssetDatabase.Refresh();
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/AlbaPC_Map.unity");
+            var prefabs = ConfigureCharacters();
+            var mgr = Object.FindFirstObjectByType<AlbaPC.CustomerManager>();
+            mgr.characterPrefabs = prefabs;
+            EditorUtility.SetDirty(mgr);
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+            Debug.Log("AlbaPC: characters refreshed: " + prefabs.Length);
+            if (Application.isBatchMode) EditorApplication.Exit(0);
+        }
+
         public static GameObject[] ConfigureCharacters()
         {
             var jsonPath = CharDir + "/characters.json";
@@ -78,7 +92,7 @@ namespace AlbaPC.EditorTools
             m.SetColor("_BaseColor", albedo ? Color.white : new Color(0.35f, 0.35f, 0.36f));
             var nrm = string.IsNullOrEmpty(cm.normal) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>($"{CharTex}/{cm.normal}");
             if (nrm) { m.SetTexture("_BumpMap", nrm); m.EnableKeyword("_NORMALMAP"); m.SetFloat("_BumpScale", 0.6f); }
-            float smooth = cm.kind == "eye" ? 0.85f : cm.kind == "hair" ? 0.42f : cm.kind == "body" ? 0.38f : 0.22f;
+            float smooth = cm.kind == "eye" ? 0.85f : cm.kind == "hair" ? 0.18f : cm.kind == "body" ? 0.38f : 0.22f;
             m.SetFloat("_Smoothness", smooth); m.SetFloat("_Metallic", 0f);
             m.SetFloat("_Surface", 0); m.SetFloat("_ZWrite", 1);
             if (cm.alpha)

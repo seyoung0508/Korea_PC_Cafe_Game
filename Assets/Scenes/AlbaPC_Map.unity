@@ -1517,26 +1517,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlbaPC.CustomerManager
   characterPrefabs:
-  - {fileID: 919132149155446097, guid: 954af0abe1693f845939ab381ab39848, type: 3}
-  - {fileID: 919132149155446097, guid: 743091f633af01544ae03e8f42cc7391, type: 3}
-  - {fileID: 919132149155446097, guid: 0283c52db4e0b3b4897db527530a35e7, type: 3}
-  - {fileID: 919132149155446097, guid: 8be555906d762b94cab0a02e486cf2dd, type: 3}
-  - {fileID: 919132149155446097, guid: d6003bcbcf3ed5144a9ae615ad3646c4, type: 3}
-  - {fileID: 919132149155446097, guid: 82d02460127cb3d489d76b4188d71b6a, type: 3}
-  - {fileID: 919132149155446097, guid: aaa94efc9430b964f8af716331bd0df9, type: 3}
-  - {fileID: 919132149155446097, guid: df2e99e4c44e53f4280740a43786b31c, type: 3}
-  - {fileID: 919132149155446097, guid: 313a23588519a2a419467cc331b623cb, type: 3}
-  - {fileID: 919132149155446097, guid: 186123005e2a5fd4b9d5007e1ccace1b, type: 3}
-  - {fileID: 919132149155446097, guid: e1a27def386c7c74295dbcc78e2ee3c2, type: 3}
-  - {fileID: 919132149155446097, guid: 5bbf4a7668fe1d944802b632b81a8fb8, type: 3}
-  - {fileID: 919132149155446097, guid: adf86745f0da3b741b40f6bc54f08fa6, type: 3}
-  - {fileID: 919132149155446097, guid: b7324aaa7b767df48b337a9a5321109e, type: 3}
-  - {fileID: 919132149155446097, guid: 514bcf3d460c9204ba08334528663fe7, type: 3}
-  - {fileID: 919132149155446097, guid: ca7c849ede74e424290510e80e96bd05, type: 3}
-  - {fileID: 919132149155446097, guid: edd4b52dc8f2c1d429532a15876721ec, type: 3}
-  - {fileID: 919132149155446097, guid: 792736c55ba665f41afa222ca4dae537, type: 3}
-  - {fileID: 919132149155446097, guid: efd1b0292ab5b9144afe2535451c4a33, type: 3}
-  - {fileID: 919132149155446097, guid: 35276e3bb5538e84da39eebe1a5257e1, type: 3}
+  - {fileID: 919132149155446097, guid: 6ca53cce19bec064bb521887b3b32e5a, type: 3}
+  - {fileID: 919132149155446097, guid: 865c05d1789a41943ada5182b0d7d979, type: 3}
+  - {fileID: 919132149155446097, guid: 42c4e48ea8e5b7c418c037d265d99824, type: 3}
+  - {fileID: 919132149155446097, guid: d021b7e8cc1e7e540bb76d3f4f0d0700, type: 3}
+  - {fileID: 919132149155446097, guid: a54286fdccb455d428cb8fa26e4ff694, type: 3}
   navMesh: {fileID: 23800000, guid: 1494b93162c8c8b4091ed801b1ae26cc, type: 2}
   spawnPoint: {fileID: 364269333}
   doorPoint: {fileID: 479169538}
