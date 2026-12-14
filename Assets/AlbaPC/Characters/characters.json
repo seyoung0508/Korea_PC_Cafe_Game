@@ -1,0 +1,1266 @@
+{
+ "characters": [
+  {
+   "id": "adult30_f",
+   "materials": [
+    {
+     "name": "adult30_f.alba_dress_brown",
+     "kind": "cloth",
+     "albedo": "alba_dress_brown.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_f.alba_shirt_office_blue",
+     "kind": "cloth",
+     "albedo": "alba_shirt_office_blue.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_f.alba_slacks_black",
+     "kind": "cloth",
+     "albedo": "alba_slacks_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_f.alba_suit_grey",
+     "kind": "cloth",
+     "albedo": "alba_suit_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_f.body",
+     "kind": "body",
+     "albedo": "adult30_f_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_f.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult30_f.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult30_f.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_f.toigo_blunt_bob",
+     "kind": "hair",
+     "albedo": "adult30_f_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "adult30_m",
+   "materials": [
+    {
+     "name": "adult30_m.alba_police_pants",
+     "kind": "cloth",
+     "albedo": "alba_police_pants.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_m.alba_police_shirt",
+     "kind": "cloth",
+     "albedo": "alba_police_shirt.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_m.alba_police_vest",
+     "kind": "cloth",
+     "albedo": "alba_police_vest.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_m.alba_policeboots_black",
+     "kind": "cloth",
+     "albedo": "alba_policeboots_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_m.body",
+     "kind": "body",
+     "albedo": "adult30_m_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_m.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult30_m.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult30_m.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult30_m.short03",
+     "kind": "hair",
+     "albedo": "adult30_m_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "adult45_f",
+   "materials": [
+    {
+     "name": "adult45_f.alba_knit_brown",
+     "kind": "cloth",
+     "albedo": "alba_knit_brown.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_f.alba_loafer_black",
+     "kind": "cloth",
+     "albedo": "alba_loafer_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_f.alba_midi_beige",
+     "kind": "cloth",
+     "albedo": "alba_midi_beige.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_f.bob01",
+     "kind": "hair",
+     "albedo": "adult45_f_hair.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult45_f.body",
+     "kind": "body",
+     "albedo": "adult45_f_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_f.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult45_f.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult45_f.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    }
+   ]
+  },
+  {
+   "id": "adult45_m",
+   "materials": [
+    {
+     "name": "adult45_m.alba_hivis_vest",
+     "kind": "cloth",
+     "albedo": "alba_hivis_vest.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_m.alba_workboots_brown",
+     "kind": "cloth",
+     "albedo": "alba_workboots_brown.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_m.alba_workpants_navy",
+     "kind": "cloth",
+     "albedo": "alba_workpants_navy.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_m.alba_workshirt_grey",
+     "kind": "cloth",
+     "albedo": "alba_workshirt_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_m.body",
+     "kind": "body",
+     "albedo": "adult45_m_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_m.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult45_m.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "adult45_m.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "adult45_m.short01",
+     "kind": "hair",
+     "albedo": "adult45_m_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "kid_f",
+   "materials": [
+    {
+     "name": "kid_f.alba_hoodie_ivory",
+     "kind": "cloth",
+     "albedo": "alba_hoodie_ivory.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_f.alba_kid_pants_khaki",
+     "kind": "cloth",
+     "albedo": "alba_kid_pants_khaki.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_f.alba_sneakers_kid_pink",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_kid_pink.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_f.body",
+     "kind": "body",
+     "albedo": "kid_f_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_f.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "kid_f.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "kid_f.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_f.ponytail01",
+     "kind": "hair",
+     "albedo": "kid_f_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "kid_m",
+   "materials": [
+    {
+     "name": "kid_m.alba_shorts_red_kid",
+     "kind": "cloth",
+     "albedo": "alba_shorts_red_kid.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_m.alba_sneakers_kid_blue",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_kid_blue.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_m.alba_tee_lemon",
+     "kind": "cloth",
+     "albedo": "alba_tee_lemon.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_m.body",
+     "kind": "body",
+     "albedo": "kid_m_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_m.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "kid_m.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "kid_m.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "kid_m.short02",
+     "kind": "hair",
+     "albedo": "kid_m_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "senior_f",
+   "materials": [
+    {
+     "name": "senior_f.alba_padding_purple",
+     "kind": "cloth",
+     "albedo": "alba_padding_purple.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_f.alba_slacks_black",
+     "kind": "cloth",
+     "albedo": "alba_slacks_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_f.alba_sneakers_black",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_f.body",
+     "kind": "body",
+     "albedo": "senior_f_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_f.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "senior_f.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "senior_f.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_f.toigo_curled_under_bob",
+     "kind": "hair",
+     "albedo": "senior_f_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "senior_m",
+   "materials": [
+    {
+     "name": "senior_m.alba_dress_brown",
+     "kind": "cloth",
+     "albedo": "alba_dress_brown.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_m.alba_knit_cream",
+     "kind": "cloth",
+     "albedo": "alba_knit_cream.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_m.alba_slacks_grey",
+     "kind": "cloth",
+     "albedo": "alba_slacks_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_m.alba_workjacket_khaki",
+     "kind": "cloth",
+     "albedo": "alba_workjacket_khaki.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_m.body",
+     "kind": "body",
+     "albedo": "senior_m_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_m.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "senior_m.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "senior_m.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "senior_m.short02",
+     "kind": "hair",
+     "albedo": "senior_m_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "teen_f",
+   "materials": [
+    {
+     "name": "teen_f.alba_blazer_school_navy_ribbon",
+     "kind": "cloth",
+     "albedo": "alba_blazer_school_navy_ribbon.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_f.alba_loafer_black",
+     "kind": "cloth",
+     "albedo": "alba_loafer_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_f.alba_shirt_school_white",
+     "kind": "cloth",
+     "albedo": "alba_shirt_school_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_f.alba_skirt_school_check",
+     "kind": "cloth",
+     "albedo": "alba_skirt_school_check.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_f.body",
+     "kind": "body",
+     "albedo": "teen_f_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_f.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "teen_f.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "teen_f.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_f.toigo_blunt_bob_with_bangs",
+     "kind": "hair",
+     "albedo": "teen_f_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "teen_m",
+   "materials": [
+    {
+     "name": "teen_m.alba_blazer_school_navy",
+     "kind": "cloth",
+     "albedo": "alba_blazer_school_navy.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_m.alba_loafer_black",
+     "kind": "cloth",
+     "albedo": "alba_loafer_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_m.alba_school_pants_grey",
+     "kind": "cloth",
+     "albedo": "alba_school_pants_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_m.alba_shirt_school_white",
+     "kind": "cloth",
+     "albedo": "alba_shirt_school_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_m.body",
+     "kind": "body",
+     "albedo": "teen_m_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_m.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "teen_m.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "teen_m.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "teen_m.littleright_bobcut_hair",
+     "kind": "hair",
+     "albedo": "teen_m_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "univ_f",
+   "materials": [
+    {
+     "name": "univ_f.alba_sneakers_white",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_f.alba_tee_black",
+     "kind": "cloth",
+     "albedo": "alba_tee_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_f.alba_wide_denim",
+     "kind": "cloth",
+     "albedo": "alba_wide_denim.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_f.body",
+     "kind": "body",
+     "albedo": "univ_f_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_f.elvs_katherine_hair",
+     "kind": "hair",
+     "albedo": "univ_f_hair.png",
+     "normal": "normalserb.png",
+     "alpha": true
+    },
+    {
+     "name": "univ_f.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "univ_f.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "univ_f.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    }
+   ]
+  },
+  {
+   "id": "univ_m",
+   "materials": [
+    {
+     "name": "univ_m.alba_hoodie_grey",
+     "kind": "cloth",
+     "albedo": "alba_hoodie_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_m.alba_sneakers_white",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_m.alba_wide_beige",
+     "kind": "cloth",
+     "albedo": "alba_wide_beige.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_m.body",
+     "kind": "body",
+     "albedo": "univ_m_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "univ_m.culturalibre_hair_05",
+     "kind": "hair",
+     "albedo": "univ_m_hair.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "univ_m.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "univ_m.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "univ_m.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    }
+   ]
+  },
+  {
+   "id": "b20_f_fat",
+   "materials": [
+    {
+     "name": "b20_f_fat.alba_jeans_blue",
+     "kind": "cloth",
+     "albedo": "alba_jeans_blue.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_fat.alba_sneakers_white",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_fat.alba_tee_white",
+     "kind": "cloth",
+     "albedo": "alba_tee_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_fat.body",
+     "kind": "body",
+     "albedo": "b20_f_fat_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_fat.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_f_fat.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_f_fat.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_fat.o4saken_chinesebob01",
+     "kind": "hair",
+     "albedo": "b20_f_fat_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "b20_f_slim",
+   "materials": [
+    {
+     "name": "b20_f_slim.alba_sneakers_white",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_slim.alba_tee_white",
+     "kind": "cloth",
+     "albedo": "alba_tee_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_slim.alba_wide_denim",
+     "kind": "cloth",
+     "albedo": "alba_wide_denim.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_slim.body",
+     "kind": "body",
+     "albedo": "b20_f_slim_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_f_slim.elvs_katherine_hair",
+     "kind": "hair",
+     "albedo": "b20_f_slim_hair.png",
+     "normal": "normalserb.png",
+     "alpha": true
+    },
+    {
+     "name": "b20_f_slim.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_f_slim.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_f_slim.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    }
+   ]
+  },
+  {
+   "id": "b20_m_fat",
+   "materials": [
+    {
+     "name": "b20_m_fat.alba_jeans_blue",
+     "kind": "cloth",
+     "albedo": "alba_jeans_blue.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_fat.alba_sneakers_black",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_fat.alba_tee_navy",
+     "kind": "cloth",
+     "albedo": "alba_tee_navy.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_fat.body",
+     "kind": "body",
+     "albedo": "b20_m_fat_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_fat.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_m_fat.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_m_fat.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_fat.short02",
+     "kind": "hair",
+     "albedo": "b20_m_fat_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "b20_m_mus",
+   "materials": [
+    {
+     "name": "b20_m_mus.alba_jogger_grey",
+     "kind": "cloth",
+     "albedo": "alba_jogger_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_mus.alba_sneakers_white",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_white.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_mus.alba_tee_black",
+     "kind": "cloth",
+     "albedo": "alba_tee_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_mus.body",
+     "kind": "body",
+     "albedo": "b20_m_mus_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b20_m_mus.culturalibre_hair_05",
+     "kind": "hair",
+     "albedo": "b20_m_mus_hair.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_m_mus.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_m_mus.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b20_m_mus.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    }
+   ]
+  },
+  {
+   "id": "b30_f_fat",
+   "materials": [
+    {
+     "name": "b30_f_fat.alba_knit_cream",
+     "kind": "cloth",
+     "albedo": "alba_knit_cream.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_fat.alba_loafer_black",
+     "kind": "cloth",
+     "albedo": "alba_loafer_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_fat.alba_slacks_black",
+     "kind": "cloth",
+     "albedo": "alba_slacks_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_fat.body",
+     "kind": "body",
+     "albedo": "b30_f_fat_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_fat.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_f_fat.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_f_fat.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_fat.toigo_curled_under_bob",
+     "kind": "hair",
+     "albedo": "b30_f_fat_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "b30_f_slim",
+   "materials": [
+    {
+     "name": "b30_f_slim.alba_knit_brown",
+     "kind": "cloth",
+     "albedo": "alba_knit_brown.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_slim.alba_loafer_black",
+     "kind": "cloth",
+     "albedo": "alba_loafer_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_slim.alba_midi_black",
+     "kind": "cloth",
+     "albedo": "alba_midi_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_slim.body",
+     "kind": "body",
+     "albedo": "b30_f_slim_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_slim.eyebrow006",
+     "kind": "brow",
+     "albedo": "eyebrow006.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_f_slim.eyelashes02",
+     "kind": "brow",
+     "albedo": "eyelashes02.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_f_slim.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_f_slim.long01",
+     "kind": "hair",
+     "albedo": "b30_f_slim_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "b30_m_fat",
+   "materials": [
+    {
+     "name": "b30_m_fat.alba_dress_brown",
+     "kind": "cloth",
+     "albedo": "alba_dress_brown.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_fat.alba_shirt_office_blue",
+     "kind": "cloth",
+     "albedo": "alba_shirt_office_blue.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_fat.alba_slacks_grey",
+     "kind": "cloth",
+     "albedo": "alba_slacks_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_fat.body",
+     "kind": "body",
+     "albedo": "b30_m_fat_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_fat.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_m_fat.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_m_fat.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_fat.short03",
+     "kind": "hair",
+     "albedo": "b30_m_fat_hair.png",
+     "normal": null,
+     "alpha": true
+    }
+   ]
+  },
+  {
+   "id": "b30_m_mus",
+   "materials": [
+    {
+     "name": "b30_m_mus.alba_cargo_olive",
+     "kind": "cloth",
+     "albedo": "alba_cargo_olive.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_mus.alba_sneakers_black",
+     "kind": "cloth",
+     "albedo": "alba_sneakers_black.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_mus.alba_tee_grey",
+     "kind": "cloth",
+     "albedo": "alba_tee_grey.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_mus.body",
+     "kind": "body",
+     "albedo": "b30_m_mus_skin.jpg",
+     "normal": null,
+     "alpha": false
+    },
+    {
+     "name": "b30_m_mus.culturalibre_hair_02",
+     "kind": "hair",
+     "albedo": "b30_m_mus_hair.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_m_mus.eyebrow001",
+     "kind": "brow",
+     "albedo": "eyebrow001.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_m_mus.eyelashes01",
+     "kind": "brow",
+     "albedo": "eyelashes01.png",
+     "normal": null,
+     "alpha": true
+    },
+    {
+     "name": "b30_m_mus.high-poly",
+     "kind": "eye",
+     "albedo": "brown_eye.png",
+     "normal": null,
+     "alpha": false
+    }
+   ]
+  }
+ ]
+}

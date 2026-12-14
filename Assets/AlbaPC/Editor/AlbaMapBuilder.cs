@@ -64,6 +64,8 @@ namespace AlbaPC.EditorTools
                 foreach (var f in Directory.GetFiles(AssetDir, "*.fbx")) ConfigureModel(f.Replace(Path.DirectorySeparatorChar, '/'));
 
             var mats = BuildMaterials();
+            var charPrefabs = AlbaCustomerSetup.ConfigureCharacters();
+            var screenGames = AlbaCustomerSetup.BuildScreens();
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var map = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath));
@@ -114,7 +116,40 @@ namespace AlbaPC.EditorTools
                 }
             }
 
-            Bounds all = Encapsulate(map.GetComponentsInChildren<Renderer>());
+            // ---- things that move at runtime ----
+            var placedRoot = map.transform.Find("PlacedAssets");
+            var moving = new List<Transform>();
+            foreach (Transform t in placedRoot)
+            {
+                if (t.name.StartsWith("chair")) { AlbaCustomerSetup.MakeDynamic(t.gameObject, true); moving.Add(t); }
+                else if (t.name.StartsWith("headset_")) { AlbaCustomerSetup.MakeDynamic(t.gameObject, false); moving.Add(t); }
+            }
+            mats.TryGetValue("Screen", out var screenOff);
+            int seats = AlbaCustomerSetup.SetupSeats(placedRoot, screenOff, screenGames);
+
+            // automatic sliding main door
+            var leaves = map.GetComponentsInChildren<Transform>().Where(t => t.name.StartsWith("mainDoor_glass") || t.name.StartsWith("mainDoor_handle")).ToList();
+            var doorCenterR = map.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith("mainDoor_glass")).Select(r => r.bounds.center).ToList();
+            Vector3 doorC = doorCenterR.Count > 0 ? doorCenterR.Aggregate(Vector3.zero, (a, b) => a + b) / doorCenterR.Count : Vector3.zero;
+            var doorGo = new GameObject("MainDoor_Auto"); doorGo.transform.position = doorC;
+            var auto = doorGo.AddComponent<AutoDoor>();
+            foreach (var l in leaves)
+            {
+                AlbaCustomerSetup.MakeDynamic(l.gameObject, false);
+                moving.Add(l);
+                var r = l.GetComponent<Renderer>();
+                var c = r ? r.bounds.center : l.position;
+                float side = Mathf.Sign(c.z - doorC.z);
+                auto.leaves.Add(new AutoDoor.Leaf { t = l, closed = l.position, slide = new Vector3(0, 0, side * 0.86f) });
+            }
+
+            var floorR = map.GetComponentsInChildren<Renderer>().FirstOrDefault(r => r.name == "floor");
+            float floorY0 = floorR ? floorR.bounds.max.y : 0f;
+            var corrWall = CorridorMat("Corridor_Wall", new Color(0.32f, 0.32f, 0.34f), 0.3f);
+            var corrFloor = CorridorMat("Corridor_Floor", new Color(0.16f, 0.16f, 0.17f), 0.55f);
+            AlbaCustomerSetup.BuildCorridor(new Vector3(doorC.x, floorY0, doorC.z), floorY0, corrWall, corrFloor);
+
+            Bounds all = Encapsulate(map.GetComponentsInChildren<Renderer>().Concat(Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)).ToArray());
             var lightsRoot = AddLights();
             AddProbes(all);
             AddPostProcessing();
@@ -130,6 +165,26 @@ namespace AlbaPC.EditorTools
             Vector3 spawn = new Vector3(doorPos.x, floorY, doorPos.z) + inward * 1.5f;
             CreatePlayer(spawn + Vector3.up * 0.05f, Quaternion.LookRotation(inward, Vector3.up));
 
+            // ---- nav mesh + customer manager ----
+            var nav = AlbaCustomerSetup.BakeNavMesh(all, moving, "Assets/AlbaPC/AlbaPC_NavMesh.asset");
+            var mgrGo = new GameObject("Customers");
+            var mgr = mgrGo.AddComponent<CustomerManager>();
+            mgr.characterPrefabs = charPrefabs;
+            mgr.navMesh = nav;
+            Transform Pt(string n, Vector3 p) { var g = new GameObject(n).transform; g.SetParent(mgrGo.transform); g.position = p; return g; }
+            mgr.spawnPoint = Pt("Spawn", new Vector3(doorC.x - inward.x * 5f, floorY, doorC.z));
+            mgr.doorPoint = Pt("InsideDoor", new Vector3(doorC.x, floorY, doorC.z) + inward * 1.4f);
+            mgr.exitPoint = mgr.spawnPoint;
+            var kiosk = placedRoot.Find("kiosk");
+            if (kiosk)
+            {
+                mgr.kiosk = kiosk;
+                Vector3 screenDir = kiosk.right; screenDir.y = 0; screenDir.Normalize();
+                mgr.kioskStand = kiosk.position + screenDir * 0.5f; mgr.kioskStand.y = floorY;
+                mgr.kioskFacing = Quaternion.LookRotation(-screenDir);
+                mgr.kioskTouch = kiosk.TransformPoint(new Vector3(0.06f, 1.2f, 0f));
+            }
+
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (bakeLighting)
             {
@@ -140,7 +195,17 @@ namespace AlbaPC.EditorTools
             list.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
             EditorBuildSettings.scenes = list.ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log($"AlbaPC: built {ScenePath} - {colliders} colliders, {mats.Count} materials ({missing} unmatched slots), {screens.Count} screens, baked={bakeLighting}, spawn {spawn}");
+            Debug.Log($"AlbaPC: built {ScenePath} - {colliders} colliders, {mats.Count} materials ({missing} unmatched slots), {screens.Count} screens, {seats} seats, {charPrefabs.Length} characters, baked={bakeLighting}, spawn {spawn}");
+        }
+
+        static Material CorridorMat(string name, Color c, float smooth)
+        {
+            string path = $"{MatDir}/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
+            m.SetColor("_BaseColor", c); m.SetFloat("_Smoothness", smooth);
+            EditorUtility.SetDirty(m);
+            return m;
         }
 
         static void ConfigureModel(string path)

@@ -44,10 +44,27 @@ for o in [o for o in bpy.data.objects if o.type in ('CAMERA', 'LIGHT')]: bpy.dat
 
 # ------------------------------------------------------------------ placements of the asset instances
 placed = [o for o in scene.objects if o.instance_type == 'COLLECTION' and o.instance_collection and o.visible_get()]
-used_assets = sorted({o.instance_collection.name for o in placed})
+# movable props inside assets (the headset hanging on each seat) become their own placements
+MOVABLE = {'SeatSet': ['Headset']}
+sub_place = []       # (asset name, matrix in the parent asset's space, name prefix)
+for host, movs in MOVABLE.items():
+    hc = bpy.data.collections.get(host)
+    if not hc: continue
+    for ob in list(hc.objects):
+        if ob.instance_type == 'COLLECTION' and ob.instance_collection and ob.instance_collection.name in movs:
+            mc = ob.instance_collection
+            sub_place.append((host, mc.name, ob.matrix_world @ Matrix.Translation(-mc.instance_offset)))
+            hc.objects.unlink(ob)
+used_assets = sorted({o.instance_collection.name for o in placed} | {a for _, a, _ in sub_place})
 pl_out = []
+def add_place(name, asset, M):
+    R = M.to_3x3(); s = R.to_scale(); Rn = R.normalized()
+    pl_out.append(dict(name=name, asset=asset, pos=b2u(M.translation),
+                       fwd=list(C @ (Rn @ Vector((0, -1, 0)))), up=list(C @ (Rn @ Vector((0, 0, 1)))), scale=s.x))
 for o in placed:
     M = o.matrix_world @ Matrix.Translation(-o.instance_collection.instance_offset)
+    for host, asset, Ml in sub_place:
+        if o.instance_collection.name == host: add_place('%s_%s' % (asset.lower(), o.name), asset, M @ Ml)
     R = M.to_3x3(); s = R.to_scale()
     Rn = R.normalized()
     pl_out.append(dict(name=o.name, asset=o.instance_collection.name, pos=b2u(M.translation),
@@ -138,6 +155,23 @@ def bake_object(o):
     baked[fm.name] = res
     print('BAKED', tag, px)
 
+def screen_uv(o):
+    """monitor screens get a clean 0..1 UV on their front face (viewer looks along +X) so Unity can show a game image"""
+    idx = [i for i, sl in enumerate(o.material_slots) if sl.material and sl.material.name == 'Screen']
+    if not idx: return
+    if not o.data.uv_layers: o.data.uv_layers.new(name='UVMap')
+    me = o.data; mw = o.matrix_world; uvl = me.uv_layers[0]
+    faces = [p for p in me.polygons if p.material_index in idx]
+    pts = [mw @ me.vertices[v].co for p in faces for v in p.vertices]
+    ys = [p.y for p in pts]; zs = [p.z for p in pts]
+    y0, y1, z0, z1 = min(ys), max(ys), min(zs), max(zs)
+    nm = mw.to_3x3().inverted().transposed()
+    for p in faces:
+        front = (nm @ p.normal).normalized().x < -0.5
+        for li in p.loop_indices:
+            w = mw @ me.vertices[me.loops[li].vertex_index].co
+            uvl.data[li].uv = ((y1 - w.y) / max(y1 - y0, 1e-6), (w.z - z0) / max(z1 - z0, 1e-6)) if front else (0.02, 0.02)
+
 def export_fbx(objs, path):
     select_only([o for o in objs if o.type in ('MESH', 'EMPTY')])
     bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={'MESH', 'EMPTY'},
@@ -161,6 +195,7 @@ for name in used_assets:
     # apply modifiers (arrays, solidify, bevels...) - join would drop them otherwise
     select_only(parts); bpy.ops.object.convert(target='MESH')
     for o in parts: bake_object(o)
+    for o in parts: screen_uv(o)
     for o in parts:
         if o.data.uv_layers and o.data.uv_layers[0].name != 'UVMap': o.data.uv_layers[0].name = 'UVMap'
     if len(parts) > 1:
