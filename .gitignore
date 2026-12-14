@@ -48,3 +48,9 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Alba PC tool outputs (regenerable / large)
+ProfilerCaptures/
+Tools~/characters/downloads/
+Tools~/characters/out/
+*.blend1
